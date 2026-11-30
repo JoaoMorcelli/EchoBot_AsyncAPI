@@ -16,7 +16,7 @@ Saída real: "Echo: Mensagem 1";
 Critério de aceitação: A saída real foi igual à saída esperada.
 Resultado final: Sucesso
 
-Evidência disponível em: *docs/evidence/echo_bot/Eco_basico.png*
+<img width = "500" height = "120" alt = "Diagrama" src = "docs\evidence\echo_bot\Eco_basico.png" />
 
 ## Testes CT2 - Linha Vazia
 
@@ -31,7 +31,7 @@ Quando enviamos uma linha vazia, a saída fica alternando entre as duas mensagen
 Critério de aceitação: A saída real foi, em metade das tentativas, igual à saída esperada.
 Resultado final: Sucesso parcial
 
-Evidência disponível em: *docs/evidence/echo_bot/Linha_Vazia*
+<img width = "500" height = "120" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Vazia.png" />
 
 ## Testes CT3 - Linha Longa
 
@@ -44,7 +44,7 @@ Saída real: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcde";
 Critério de aceitação: A saída foi diferente da entrada.
 Resultado final: Insucesso
 
-Evidência disponível em: *docs/evidence/echo_bot/Linha_Longa*
+<img width = "800" height = "140" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Longa.png" />
 
 ## Implementação das correções
 
@@ -66,7 +66,7 @@ Saída real: "";
 
 Critério de aceitação: A saída real foi, em todas as tentativas, nula, como esperado da nova iteração do código.
 
-Evidência disponível em: *docs/evidence/echo_bot/Linha_Vazia_atualizado*
+<img width = "1000" height = "600" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Vazia_atualizado.png" />
 
 ## Testes CT5 - Linha Longa
 
@@ -79,4 +79,14 @@ Saída real: "Eco: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmn / Aviso: mensagem fo
 Critério de aceitação: A saída foi diferente da entrada, mas conforme esperado pela limitação de caracteres, e a mensagem de aviso apareceu com sucesso.
 Resultado final: Sucesso
 
-Evidência disponível em: *docs/evidence/echo_bot/Linha_Longa_atualizado*
+<img width = "800" height = "90" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Longa_atualizado.png" />
+
+## Diagrama de Sequência
+
+<img width = "400" height = "600" alt = "Diagrama" src = "docs\sequence-diagrams\echo_bot\Diagrama_EcoBot.png" />
+
+
+# Etapa 2 - Async API (Transmissão/recepção assíncrona)
+## Descrição do funcionamento
+
+Baseando-se no exemplo oficial disponibilizado na atividade, o programa consiste na transmissão e recepção assíncrona entre pacotes, cuja quantidade é gerada de forma aleatória entre 1 e 4 a cada 5 segundos, com o Rx sendo ligado e desligado, também, de 5 em 5 segundos.

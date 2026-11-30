@@ -1,0 +1,18 @@
+Comunicação com Echo Bot: {
+  shape: sequence_diagram
+  computador: Computador
+  kl25z: KL25Z
+  Comunicação serial: {
+    Inicialização: {
+      kl25z -> computador: Ola! Eu sou seu 'echo bot'
+      kl25z -> computador: Diga algo e pressione enter:
+    }
+    Envio da mensagem: {
+      computador -> kl25z: Mensagem Teste
+    }
+    Recebimento do Eco: {
+      kl25z -> computador: Mensagem Teste
+    }
+  }
+}
+
