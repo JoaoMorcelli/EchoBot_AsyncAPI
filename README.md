@@ -14,6 +14,7 @@ Saída esperada: "Echo: Mensagem 1";
 Saída real: "Echo: Mensagem 1";
 
 Critério de aceitação: A saída real foi igual à saída esperada.
+
 Resultado final: Sucesso
 
 <img width = "500" height = "120" alt = "Diagrama" src = "docs\evidence\echo_bot\Eco_basico.png" />
@@ -29,6 +30,7 @@ Saída real: "Echo: " ou "";
 Quando enviamos uma linha vazia, a saída fica alternando entre as duas mensagens acima.
 
 Critério de aceitação: A saída real foi, em metade das tentativas, igual à saída esperada.
+
 Resultado final: Sucesso parcial
 
 <img width = "500" height = "120" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Vazia.png" />
@@ -42,6 +44,7 @@ Saída esperada: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 Saída real: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcde";
 
 Critério de aceitação: A saída foi diferente da entrada.
+
 Resultado final: Insucesso
 
 <img width = "800" height = "140" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Longa.png" />
@@ -66,6 +69,8 @@ Saída real: "";
 
 Critério de aceitação: A saída real foi, em todas as tentativas, nula, como esperado da nova iteração do código.
 
+Resultado final: Sucesso
+
 <img width = "1000" height = "600" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Vazia_atualizado.png" />
 
 ## Testes CT5 - Linha Longa
@@ -77,6 +82,7 @@ Saída esperada: "Eco: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmn / Aviso: mensage
 Saída real: "Eco: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmn / Aviso: mensagem foi truncada para 40 caracteres.";
 
 Critério de aceitação: A saída foi diferente da entrada, mas conforme esperado pela limitação de caracteres, e a mensagem de aviso apareceu com sucesso.
+
 Resultado final: Sucesso
 
 <img width = "800" height = "90" alt = "Diagrama" src = "docs\evidence\echo_bot\Linha_Longa_atualizado.png" />
@@ -90,3 +96,80 @@ Resultado final: Sucesso
 ## Descrição do funcionamento
 
 Baseando-se no exemplo oficial disponibilizado na atividade, o programa consiste na transmissão e recepção assíncrona entre pacotes, cuja quantidade é gerada de forma aleatória entre 1 e 4 a cada 5 segundos, com o Rx sendo ligado e desligado, também, de 5 em 5 segundos.
+
+## Implementação
+
+Ao tentar usar diretamente o código de exemplo, percebemos que não isso não era possível, já que a placa que utilizamos não suporta tal funcionalidade. Por esse motivo, ao tentar rodar o código do exemplo, foram exibidas mensagens de erro no monitor serial.
+
+Para contornar tal limitação, com auxílio da inteligência artificial fizemos um código com comportamento equivalente usando estruturas já utilizadas nessa disciplina, como interrupções e o buffer circular. 
+
+## Testes CT1 - Transmissão de pacotes a cada 5 segundos
+
+Entrada: Não é necessária nenhuma entrada externa;
+
+Saída esperada: A cada iteração do código, espera-se que sejam enviados pacotes, em quantidade que varia de 1 ao valor definido em "LOOP_ITER_MAX_TX". Isso deve vir no formato "Loop X: Packet: Y" para cada pacote e "Loop X: Sending Y packets" a cada final de geração dos pacotes.;
+
+Saída real (Disponível em evidências): 
+```
+Loop 0: Packet: 0
+Loop 0: Sending 1 packets
+```
+
+Critério de aceitação: A saída real foi igual à saída esperada.
+
+Resultado final: Sucesso
+
+## Testes CT2 - Recepção
+
+Entrada: Envio de uma frase conhecida em hexadecimal no terminal após o Log indicar "RX is now enabled". Foi usada a entrada "6a 6f 61 6f 20 20 20 20 66 61 76 61 74 6f 20 20 6a 6f 61 6f 20 20 20 20 63 61 72 76 61 6c 68 6f".
+
+Saída esperada: Deve ser impresso com o código RX_RDY exatamente os bytes da frase enviada, ao lado da tradução correspondente no código ASCII "joao favato" e "joao carvalho".
+
+Saída real (Disponível em evidências): 
+```
+20 20 20 20 6a 6f 61 6f |66 61 76 61 74 6f 20 20 |    joao favato  
+20 20 20 20 6a 6f 61 6f |63 61 72 76 61 6c 68 6f |    joao carvalho
+```
+
+Critério de aceitação: Todos os bytes bem como suas respectivas traduções foram mostrados sem erros.
+
+Resultado final: Sucesso
+
+## Testes CT3 - Verificação do tempo de 5 segundos
+
+Entrada: Não é necessária nenhuma entrada externa;
+
+Saída esperada: Intervalos de aproxidamente 5 segundos listados nos timestamps a cada ciclo do código;
+
+Saída real (Disponível em evidências):
+```
+[00:00:00.000,000] <inf> sample: Loop 0: Sending 1 packets
+[00:00:00.000,000] <inf> sample: RX is now enabled
+Loop 1: Packet: 0
+Loop 1: Packet: 1
+Loop 1: Packet: 2
+[00:00:05.000,000] <inf> sample: Loop 1: Sending 3 packets
+[00:00:05.000,000] <inf> sample: RX is now disabled
+Loop 2: Packet: 0
+Loop 2: Packet: 1
+[00:00:10.000,000] <inf> sample: Loop 2: Sending 2 packets
+[00:00:10.001,000] <inf> sample: RX is now enabled
+Loop 3: Packet: 0
+Loop 3: Packet: 1
+[00:00:15.001,000] <inf> sample: Loop 3: Sending 2 packets
+[00:00:15.001,000] <inf> sample: RX is now disabled
+Loop 4: Packet: 0
+[00:00:20.001,000] <inf> sample: Loop 4: Sending 1 packets
+[00:00:20.001,000] <inf> sample: RX is now enabled
+Loop 5: Packet: 0
+Loop 5: Packet: 1
+Loop 5: Packet: 2
+Loop 5: Packet: 3
+[00:00:25.001,000] <inf> sample: Loop 5: Sending 4 packets
+[00:00:25.002,000] <inf> sample: RX is now disabled
+Loop 6: Packet: 0
+```
+
+Critério de aceitação: Diferenças entre ciclos consecutivos dentro de uma tolerância de 50 ms.
+
+Resultado final: Sucesso
