@@ -1,0 +1,31 @@
+title: {
+  label: "Comunicação UART Assíncrona"
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+}
+
+shape: sequence_diagram
+
+Computador
+KL25Z
+
+"Comunicação serial (Loop a cada 5s)": {
+  "Iteração 0 (RX Habilitado)": {
+    KL25Z -> Computador: "Loop 0: Sending N packets"
+    KL25Z -> Computador: "Loop 0: Packet: 0 ... N"
+    KL25Z -> Computador: "RX is now enabled"
+
+    Computador -> KL25Z: "Mensagem Teste (opcional)"
+    KL25Z -> Computador: "RX_RDY (hexdump no log)"
+  }
+
+  "Iteração 1 (RX Desabilitado)": {
+    KL25Z -> Computador: "Loop 1: Sending N packets"
+    KL25Z -> Computador: "Loop 1: Packet: 0 ... N"
+    KL25Z -> Computador: "RX is now disabled"
+
+    Computador -> KL25Z: "Mensagem ignorada (RX desligado)"
+  }
+}

@@ -101,6 +101,8 @@ Baseando-se no exemplo oficial disponibilizado na atividade, o programa consiste
 
 Ao tentar usar diretamente o código de exemplo, percebemos que não isso não era possível, já que a placa que utilizamos não suporta tal funcionalidade. Por esse motivo, ao tentar rodar o código do exemplo, foram exibidas mensagens de erro no monitor serial.
 
+<img width = "600" height = "200" alt = "Diagrama" src = "docs\evidence\async_api\Erro.png" />
+
 Para contornar tal limitação, com auxílio da inteligência artificial fizemos um código com comportamento equivalente usando estruturas já utilizadas nessa disciplina, como interrupções e o buffer circular. 
 
 ## Testes CT1 - Transmissão de pacotes a cada 5 segundos
@@ -109,7 +111,7 @@ Entrada: Não é necessária nenhuma entrada externa;
 
 Saída esperada: A cada iteração do código, espera-se que sejam enviados pacotes, em quantidade que varia de 1 ao valor definido em "LOOP_ITER_MAX_TX". Isso deve vir no formato "Loop X: Packet: Y" para cada pacote e "Loop X: Sending Y packets" a cada final de geração dos pacotes.;
 
-Saída real (Disponível em evidências): 
+Saída real disponível em: *docs/evidence/async_api/teste_transmissao_pacotes*
 ```
 Loop 0: Packet: 0
 Loop 0: Sending 1 packets
@@ -125,7 +127,7 @@ Entrada: Envio de uma frase conhecida em hexadecimal no terminal após o Log ind
 
 Saída esperada: Deve ser impresso com o código RX_RDY exatamente os bytes da frase enviada, ao lado da tradução correspondente no código ASCII "joao favato" e "joao carvalho".
 
-Saída real (Disponível em evidências): 
+Saída real disponível em: *docs/evidence/async_api/teste_recepcao*
 ```
 20 20 20 20 6a 6f 61 6f |66 61 76 61 74 6f 20 20 |    joao favato  
 20 20 20 20 6a 6f 61 6f |63 61 72 76 61 6c 68 6f |    joao carvalho
@@ -141,7 +143,7 @@ Entrada: Não é necessária nenhuma entrada externa;
 
 Saída esperada: Intervalos de aproxidamente 5 segundos listados nos timestamps a cada ciclo do código;
 
-Saída real (Disponível em evidências):
+Saída real disponível em: *docs/evidence/async_api/teste_verificacao_tempo*
 ```
 [00:00:00.000,000] <inf> sample: Loop 0: Sending 1 packets
 [00:00:00.000,000] <inf> sample: RX is now enabled
@@ -173,3 +175,18 @@ Loop 6: Packet: 0
 Critério de aceitação: Diferenças entre ciclos consecutivos dentro de uma tolerância de 50 ms.
 
 Resultado final: Sucesso
+
+## Diagrama de sequência
+
+<img width = "450" height = "700" alt = "Diagrama" src = "docs\sequence-diagrams\async_api\Diagrama_async_api.png" />
+
+# Conclusões da dupla
+
+* O que deu certo?
+
+Conseguimos, com sucesso, interpretar os códigos-base fornecidos e utilizar como base para a implementação dos demais códigos e testes solicitados, tanto para o echo bot quanto para o API assíncrono.
+
+* O que foi mais desafiador?
+
+A parte mais desafiadora foi, sem dúvidas, lidar com o erro apresentado em "Implementações" da Etapa 2.
+Como o microcontrolador usado não possui suporte para realizar a função que estávamos tentando utilizar, nosso programa não funcionava, mas o código rodava sem problemas, pois não havia nenhum erro de sintaxe e/ou em bibliotecas.
